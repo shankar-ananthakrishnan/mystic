@@ -1,0 +1,74 @@
+ title <<Any text you wish (usually a description of the screen saver)>>
+
+ include Mystic.Inc                    ; contains necessary PUBLICs
+
+; <<INCLUDES, EQUATES go here>>
+
+ _TEXT segment byte public use16 'CODE'
+     assume cs:_TEXT, ds:_TEXT
+
+;----------------------------------------------------------------------------; 
+ Module_Name_Is  <<"Screen saver name">> ; screen saver name
+ Authors_Name_Is <<"Author's name">>     ; author's name
+ Time_Delay_Is   <<Delay in seconds>>    ; time delay in seconds (max. 3640)
+ Valid_Modes_Are <<Valid mode list>>     ; video modes in which SS activates
+
+;----------------------------------------------------------------------------;
+ SS_Resident_Data:
+
+;     <<Resident data go here>>
+
+;----------------------------------------------------------------------------; 
+ SS_Start_Up_Code proc near
+
+;     <<Startup code goes here>>
+
+     retn
+ SS_Start_Up_Code endp
+
+;----------------------------------------------------------------------------; 
+ SS_Main_Body_Code proc near
+
+;     <<Core code goes here>>
+
+     retn
+ SS_Main_Body_Code endp
+
+;----------------------------------------------------------------------------; 
+ SS_Clean_Up_Code proc near
+
+;     <<Cleanup code goes here>>
+
+     retn
+ SS_Clean_Up_Code endp
+
+;----------------------------------------------------------------------------;
+ SS_API_Handler proc near
+
+;     <<API handling code goes here>>
+
+     retn
+ SS_API_Handler endp
+
+;----------------------------------------------------------------------------;
+ SS_Resident_Code_End equ this byte           ; resident up to here
+
+;----------------------------------------------------------------------------;
+ SS_Transient_Data:
+     SS_Message db '<<Screen saver message goes here>>', 0dh, 0ah, '$'
+
+;     <<Transient (non-resident) data go here>>
+
+;----------------------------------------------------------------------------; 
+ SS_Initialize proc near
+
+;     <<First time initialisation code goes here>>
+
+     retn
+ SS_Initialize endp
+
+;----------------------------------------------------------------------------;
+ _TEXT ends
+
+     end
+;x------------------------ Screen Saver Module Ends ------------------------x;
